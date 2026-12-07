@@ -1,0 +1,31 @@
+services:
+  backend:
+    build: ./backend
+    env_file:
+      - path: ./backend/.env
+        required: false
+    volumes:
+      - ./data:/data
+      - ./prompts:/app/prompts:ro
+      - ./backend/static:/app/static
+    environment:
+      APP_ENV: development
+      DATABASE_URL: sqlite:////data/${CHRONOS_DB_FILE:-chronos.db}
+      SECRET_KEY: ${SECRET_KEY:-local-chronos-development-only}
+      EMAIL_PROVIDER: ${EMAIL_PROVIDER:-mailpit}
+      MAILPIT_HOST: mailpit
+      POLZA_API_KEY: ${POLZA_API_KEY:-}
+    depends_on:
+      - mailpit
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "127.0.0.1:5173:80"
+    depends_on:
+      - backend
+
+  mailpit:
+    image: axllent/mailpit:v1.34.1
+    ports:
+      - "127.0.0.1:8025:8025"
