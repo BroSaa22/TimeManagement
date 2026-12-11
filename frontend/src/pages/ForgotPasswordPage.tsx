@@ -55,7 +55,7 @@ export default function ForgotPasswordPage() {
           </AuthField>
         </> : (
           <AuthField label="Email">
-            <input className="auth-input" type="email" autoComplete="username" value={email} onChange={(event) => setEmail(event.target.value)} required />
+            <input name="email" className="auth-input" type="email" autoComplete="username" value={email} onChange={(event) => setEmail(event.target.value)} required />
           </AuthField>
         )}
         <AuthSubmit pending={pending}>{requested ? 'Сохранить пароль' : 'Получить код'}</AuthSubmit>

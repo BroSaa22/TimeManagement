@@ -107,6 +107,7 @@ function ProfileSection() {
           <Avatar url={user?.avatar_url ?? null} name={user?.name ?? ''} size={80} />
           <div className="flex flex-col sm:flex-row sm:gap-2">
             <input
+              name="avatar"
               ref={fileRef}
               type="file"
               accept=".jpg,.jpeg,.png,.webp"
@@ -211,6 +212,7 @@ function SecuritySection() {
         <div>
           <label className="block text-sm font-medium text-text-primary mb-1.5">Текущий пароль</label>
           <input
+            name="current-password"
             type="password"
             value={oldPwd}
             onChange={(e) => setOldPwd(e.target.value)}
@@ -221,6 +223,7 @@ function SecuritySection() {
         <div>
           <label className="block text-sm font-medium text-text-primary mb-1.5">Новый пароль</label>
           <input
+            name="new-password"
             type="password"
             value={newPwd}
             onChange={(e) => setNewPwd(e.target.value)}
@@ -232,6 +235,7 @@ function SecuritySection() {
         <div>
           <label className="block text-sm font-medium text-text-primary mb-1.5">Повторите пароль</label>
           <input
+            name="confirm-new-password"
             type="password"
             value={confirmPwd}
             onChange={(e) => setConfirmPwd(e.target.value)}
@@ -303,12 +307,14 @@ function DangerSection() {
               Введите email и пароль для подтверждения.
             </p>
             <input
+              name="confirm-delete-email"
               value={confirmEmail}
               onChange={(e) => setConfirmEmail(e.target.value)}
               className="w-full border border-border bg-surface text-text-primary caret-text-primary rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-red-500 mb-3 min-h-[44px]"
               placeholder="your@email.com"
             />
             <input
+              name="confirm-delete-password"
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}

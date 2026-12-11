@@ -86,11 +86,11 @@ export default function EisenhowerPage() {
         <form className="workspace-panel grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto_auto] sm:items-end" onSubmit={(event) => { event.preventDefault(); if (title.trim()) add.mutate(); }}>
           <label className="block min-w-0 space-y-1.5 text-sm">
             <span>Задача в разделе «{quadrants.find((item) => item.id === newIn)?.title}»</span>
-            <input autoFocus maxLength={160} required value={title} className="workspace-input w-full" onChange={(event) => setTitle(event.target.value)} />
+            <input name="title" autoFocus maxLength={160} required value={title} className="workspace-input w-full" onChange={(event) => setTitle(event.target.value)} />
           </label>
           <label className="block space-y-1.5 text-sm">
             <span>Срок</span>
-            <input type="date" value={dueDate} className="workspace-input w-full" onChange={(event) => setDueDate(event.target.value)} />
+            <input name="due-date" type="date" value={dueDate} className="workspace-input w-full" onChange={(event) => setDueDate(event.target.value)} />
           </label>
           <div className="flex flex-wrap gap-2">
             <button type="submit" className="workspace-primary" disabled={add.isPending || !title.trim()}>Добавить</button>
@@ -120,7 +120,7 @@ export default function EisenhowerPage() {
                     <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
                       <label className="text-xs text-text-muted">
                         <span className="sr-only">{`Раздел задачи «${task.title}»`}</span>
-                        <select value={task.eisenhower_quadrant ?? ''} disabled={change.isPending} className="workspace-input max-w-full text-xs"
+                        <select name="eisenhower-quadrant" value={task.eisenhower_quadrant ?? ''} disabled={change.isPending} className="workspace-input max-w-full text-xs"
                           onChange={(event) => change.mutate({ id: task.id, patch: { eisenhower_quadrant: (event.target.value || null) as Quadrant | null } })}>
                           <option value="">Автоматически</option>
                           {quadrants.map((option) => <option key={option.id} value={option.id}>{option.title}</option>)}

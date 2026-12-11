@@ -111,6 +111,7 @@ export default function HabitsPage() {
           >
             <div className="flex items-center gap-3 flex-1 min-w-0">
               <input
+                name="habit-done"
                 type="checkbox"
                 aria-label={habit.title}
                 checked={habit.is_done_today}

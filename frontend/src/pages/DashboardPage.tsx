@@ -194,6 +194,7 @@ export default function DashboardPage() {
                     className="flex items-center gap-3 bg-bg rounded-lg px-3 py-2"
                   >
                     <input
+                      name="complete-task"
                       type="checkbox"
                       checked={task.status === 'completed'}
                       disabled={completeMutation.isPending}

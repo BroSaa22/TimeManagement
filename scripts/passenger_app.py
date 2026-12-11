@@ -27,7 +27,7 @@ security_headers = [
     ("Referrer-Policy", "same-origin"),
     (
         "Content-Security-Policy",
-        "default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
+        "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
         "font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; "
         "object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'",
     ),

@@ -266,7 +266,7 @@ export default function PomodoroTimer() {
           <div className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_auto]">
             <label className="min-w-0 space-y-1 text-xs text-text-muted">
               <span>Задача</span>
-              <select aria-label="Задача для фокуса" value={taskId} disabled={timer.running || timer.busy} onChange={(event) => setTask(event.target.value)} className="workspace-input w-full text-sm text-text-primary">
+              <select name="focus-task" aria-label="Задача для фокуса" value={taskId} disabled={timer.running || timer.busy} onChange={(event) => setTask(event.target.value)} className="workspace-input w-full text-sm text-text-primary">
                 <option value="">Свободный фокус</option>
                 {taskId && !taskListed && <option value={taskId}>Выбранная задача</option>}
                 {options.map((entry) => <option key={entry.id} value={entry.id}>{entry.title}</option>)}
@@ -274,7 +274,7 @@ export default function PomodoroTimer() {
             </label>
             <label className="space-y-1 text-xs text-text-muted">
               <span>Длительность</span>
-              <select aria-label="Длительность фокуса" value={timer.active ? timer.duration / 60 : timer.focusMinutes} onChange={(event) => timer.changeLength(Number(event.target.value))} disabled={timer.running || timer.busy} className="workspace-input w-full text-sm text-text-primary">
+              <select name="focus-duration" aria-label="Длительность фокуса" value={timer.active ? timer.duration / 60 : timer.focusMinutes} onChange={(event) => timer.changeLength(Number(event.target.value))} disabled={timer.running || timer.busy} className="workspace-input w-full text-sm text-text-primary">
                 {![15, 25, 45, 60].includes(timer.duration / 60) && <option value={timer.duration / 60}>{timer.duration / 60} мин</option>}
                 {[15, 25, 45, 60].map((minutes) => <option key={minutes} value={minutes}>{minutes} мин</option>)}
               </select>

@@ -110,11 +110,12 @@ export default function ChatAssistant() {
 
             {/* Input */}
             <label className="flex items-center gap-2 border-t border-border bg-surface px-5 pt-3 text-sm text-text-primary">
-              <input type="checkbox" checked={webSearch} disabled={loading} onChange={(e) => setWebSearch(e.target.checked)} />
+              <input name="chat-web-search" type="checkbox" checked={webSearch} disabled={loading} onChange={(e) => setWebSearch(e.target.checked)} />
               Поиск в интернете
             </label>
             <div className="px-5 py-3 flex gap-2 bg-surface">
               <input
+                name="chat-message"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && send()}

@@ -237,7 +237,7 @@ export default function BalancePage() {
               <fieldset disabled={saveAreas.isPending} className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
                 {Object.entries({ ...defaultLabels, ...customOptions }).map(([id, label]) => (
                   <label key={id} className="flex min-h-10 items-center gap-2 rounded-lg border border-border bg-bg px-3 text-sm">
-                    <input type="checkbox" className="accent-violet-500" checked={id in areaDraft} disabled={!(id in areaDraft) && Object.keys(areaDraft).length >= 12}
+                    <input name="balance-area" type="checkbox" className="accent-violet-500" checked={id in areaDraft} disabled={!(id in areaDraft) && Object.keys(areaDraft).length >= 12}
                       onChange={(event) => {
                         const next = { ...areaDraft };
                         if (event.target.checked) next[id] = label;
@@ -249,7 +249,7 @@ export default function BalancePage() {
                 ))}
               </fieldset>
               <div className="flex flex-wrap items-center gap-2">
-                <input aria-label="Своя сфера" className="workspace-input" value={newArea} maxLength={40} placeholder="Своя сфера" onChange={(event) => setNewArea(event.target.value)}
+                <input name="new-balance-area" aria-label="Своя сфера" className="workspace-input" value={newArea} maxLength={40} placeholder="Своя сфера" onChange={(event) => setNewArea(event.target.value)}
                   onKeyDown={(event) => { if (event.key === 'Enter') { event.preventDefault(); addArea(); } }} />
                 <button className="workspace-secondary" type="button" disabled={saveAreas.isPending || !newArea.trim() || Object.keys(areaDraft).length >= 12} onClick={addArea}>Добавить сферу</button>
                 <button className="workspace-primary" type="button" disabled={saveAreas.isPending || !Object.keys(areaDraft).length}
@@ -283,17 +283,17 @@ export default function BalancePage() {
                       <span className="flex items-center gap-2"><span className="h-2 w-2 rounded-full" style={{ backgroundColor: area.color }} />{area.label}</span>
                       <span aria-hidden="true" className="font-mono" style={{ color: area.color }}>{form.scores[area.id]}</span>
                     </span>
-                    <input type="range" min={1} max={10} value={form.scores[area.id]} className="balance-range mt-2 w-full" style={{ accentColor: area.color }}
+                    <input name={`balance-score-${area.id}`} type="range" min={1} max={10} value={form.scores[area.id]} className="balance-range mt-2 w-full" style={{ accentColor: area.color }}
                       onChange={(event) => update({ scores: { ...form.scores, [area.id]: Number(event.target.value) } })} />
                   </label>
                 ))}
                 <label className="space-y-1.5 text-sm sm:col-span-2">
                   <span>Что повлияло на оценки?</span>
-                  <textarea rows={2} maxLength={2000} value={form.reflection} onChange={(event) => update({ reflection: event.target.value })} className="workspace-input w-full resize-y" placeholder="Например, удалось закончить курс, но почти не было отдыха" />
+                  <textarea name="reflection" rows={2} maxLength={2000} value={form.reflection} onChange={(event) => update({ reflection: event.target.value })} className="workspace-input w-full resize-y" placeholder="Например, удалось закончить курс, но почти не было отдыха" />
                 </label>
                 <label className="space-y-1.5 text-sm sm:col-span-2">
                   <span>Следующий шаг</span>
-                  <input value={form.next_step} maxLength={160} onChange={(event) => update({ next_step: event.target.value })} className="workspace-input w-full" placeholder="Например, обновить один кейс в портфолио" />
+                  <input name="next-step" value={form.next_step} maxLength={160} onChange={(event) => update({ next_step: event.target.value })} className="workspace-input w-full" placeholder="Например, обновить один кейс в портфолио" />
                 </label>
               </fieldset>
               <div className="mt-4 flex flex-wrap items-center gap-3">

@@ -321,7 +321,7 @@ export default function GoalDetailPage() {
               if (planTitle.trim()) createPlanMutation.mutate(planTitle.trim());
             }}
           >
-            <input className="auth-input" aria-label="Название плана" placeholder="Название плана" maxLength={200} value={planTitle} onChange={(event) => setPlanTitle(event.target.value)} />
+            <input name="plan-title" className="auth-input" aria-label="Название плана" placeholder="Название плана" maxLength={200} value={planTitle} onChange={(event) => setPlanTitle(event.target.value)} />
             <button type="submit" className="auth-submit sm:w-auto sm:shrink-0" disabled={createPlanMutation.isPending || !planTitle.trim()}>Добавить план</button>
           </form>
 
